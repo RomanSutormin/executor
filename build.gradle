@@ -1,0 +1,27 @@
+group = 'com.arenamod.trapmenu'
+version = '1.0.0'
+
+plugins {
+    id 'fabric-loom' version '1.17.21'
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net' }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings 'officialMojangMappings'
+    modImplementation 'net.fabricmc:fabric-api:0.141.6+1.21.11'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.named('remapJar') {
+    archiveClassifier.set('')
+}
