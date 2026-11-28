@@ -1,0 +1,16 @@
+# TrapMenu Mod
+
+name = "TrapMenu"
+version = "1.0.0"
+description = "Меню с кучей ловушек из интернета для Minecraft 1.21.11 Fabric. Выбор ловушки показывает схему."
+authors = ["Arena Agent"]
+license = "MIT"
+
+minecraft {
+    version = "1.21.11"
+    loader = "fabric"
+}
+
+dependencies {
+    fabric-api = "*"
+}
