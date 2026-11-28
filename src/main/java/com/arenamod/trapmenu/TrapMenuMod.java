@@ -14,7 +14,7 @@ public class TrapMenuMod implements ClientModInitializer {
     public static final KeyBinding OPEN_MENU = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key." + MOD_ID + ".openMenu",
             InputUtil.Type.KEYSYM,
-            GLFW.GLFW_KEY_R,
+            GLFW.GLFW_KEY_RIGHT_SHIFT,
             "category." + MOD_ID
     ));
 
