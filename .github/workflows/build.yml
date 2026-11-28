@@ -1,0 +1,27 @@
+name: Build TrapMenu Mod
+
+on:
+  push:
+    branches: [ "arena/750f8418-executor" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Install Fabric Loom dependencies
+        run: ./gradlew wrapper --gradle-version 8.5
+      - name: Build
+        run: ./gradlew build
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trapmenu-jar
+          path: build/libs/trapmenu-1.0.0.jar
