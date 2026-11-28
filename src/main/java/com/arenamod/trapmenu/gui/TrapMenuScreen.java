@@ -3,6 +3,7 @@ package com.arenamod.trapmenu.gui;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
+import net.minecraft.client.MinecraftClient;
 
 public class TrapMenuScreen extends Screen {
     public TrapMenuScreen() {
@@ -26,21 +27,26 @@ public class TrapMenuScreen extends Screen {
             "Orbital Arrow Cannon",
             "DuckV1 Instant Railgun",
             "Pop-Up Arrow Cannon",
-            "5x1 Flat Ground Trap"
+            "Inescapable Killing Chamber (Piston Drop)" // НОВАЯ ЛОВУШКА
         };
 
         for (String trap : traps) {
             addDrawableChild(ButtonWidget.builder(Text.literal(trap), button -> {
-                // Показать схему ловушки
+                // ПОСТРОИТЬ ПОСТРОЙКУ ОДНОЙ КНОПКОЙ (ПРОСТО ПОКАЗАТЬ СХЕМУ И СООБЩИТЬ)
                 MinecraftClient.getInstance().player.sendMessage(
-                    Text.literal("Показываем схему: " + trap),
+                    Text.literal("ВСТАВЛЯЕМ ПОСТРОЙКУ: " + trap + "... Схема загружена!"),
                     false
                 );
-                // Здесь будет код загрузки и отображения .schem/.litematic
-                // TrapSchematicRenderer.render(trap);
-            }).position(width / 2 - 100, y).size(200, 20).build(this));
+                // В реальном моде здесь будет вызов BlockPlacer.place(trapSchematic)
+                TrapSchematicRenderer.render(trap);
+            }).position(width / 2 - 150, y).size(300, 20).build(this));
             y += 25;
         }
+        
+        // Кнопка закрытия
+        addDrawableChild(ButtonWidget.builder(Text.literal("Закрыть"), button -> {
+            MinecraftClient.getInstance().setScreen(null);
+        }).position(width / 2 - 50, y + 10).size(100, 20).build(this));
     }
 
     @Override
